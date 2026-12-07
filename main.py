@@ -14,6 +14,11 @@ ENTRY = (
     "Don't worry \u2014 the lake has been expecting you."
 )
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space. Refuse to hand in a line that fails it.
+assert ENTRY and not ENTRY.isspace() and len(ENTRY) <= 200
+assert "\n" not in ENTRY.rstrip("\n")
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
